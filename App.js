@@ -1,20 +1,42 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from "react";
+import { StyleSheet, Button, Text, Alert, View } from "react-native";
+import { StatusBar } from "expo-status-bar";
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+    <View style={styles.setMargin}>
       <StatusBar style="auto" />
+      <Text style={styles.header}>Simple Button</Text>
+      <Button
+        title="Press me"
+        onPress={() => Alert.alert('Simple Button pressed')}
+      />
+
+      <Text style={styles.header}>Coloured Button</Text>
+      <Button
+        title="Press me"
+        color="#f194ff"
+        onPress={() => Alert.alert('Coloured Button pressed')}
+      />
+
+      <Text style={styles.header}>Disabled Button</Text>
+      <Button
+        title="Press me"
+        disabled
+        onPress={() => Alert.alert('Cannot press this one')}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+  header: {
+    fontSize: 20,
+    fontWeight: "bold",
+  },
+  setMargin: {
+    marginTop: 50,
+    marginHorizontal: 20,
   },
 });
+ 
